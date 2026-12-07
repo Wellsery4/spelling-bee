@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spelling Arena</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090d20;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 22px 14px;
+}
+
+.app {
+  width: 100%;
+  max-width: 520px;
+}
+
+header {
+  text-align: center;
+  padding: 15px;
+}
+
+h1 {
+  font-size: 32px;
+  color: #55aaff;
+  text-shadow: 0 0 18px #267bff;
+  margin-bottom: 8px;
+}
+
+.subtitle { color: #9daacb; }
+
+.panel {
+  background: #151d38;
+  border: 1px solid #30436e;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 5px 25px #0005;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: center;
+}
+
+.stat { flex: 1; }
+.stat strong {
+  display: block;
+  font-size: 25px;
+  color: #55aaff;
+  margin-top: 7px;
+}
+
+.label {
+  font-size: 12px;
+  color: #9daacb;
+}
+
+.progress {
+  height: 8px;
+  background: #293451;
+  border-radius: 20px;
+  margin-top: 18px;
+  overflow: hidden;
+}
+
+#progressBar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg,#388bff,#a15cff);
+  transition: width .3s;
+}
+
+.definition {
+  background: #202c4d;
+  padding: 20px;
+  border-radius: 12px;
+  line-height: 1.6;
+  margin: 15px 0;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #354b78;
+  border-radius: 10px;
+  background: #0c142b;
+  color: white;
+  font-size: 17px;
+  outline: none;
+}
+
+input:focus { border-color: #55aaff; }
+
+button {
+  width: 100%;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+  color: white;
+  background: linear-gradient(90deg,#267bff,#8651ef);
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: #293858;
+  border: 1px solid #52658c;
+}
+
+#feedback {
+  margin-top: 15px;
+  line-height: 1.6;
+  font-weight: bold;
+}
+
+.hint {
+  color: #ffc65b;
+  margin-top: 12px;
+  font-size: 14px;
+}
+
+.hidden { display: none; }
+
+#results {
+  text-align: center;
+  padding: 25px;
+}
+
+.bigScore {
+  font-size: 52px;
+  color: #55aaff;
+  margin: 20px;
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<header>
+  <h1>⚡ SPELLING ARENA</h1>
+  <div class="subtitle">Classic Mode • Hard Difficulty</div>
+</header>
+
+<div class="panel stats">
+  <div class="stat">
+    <span class="label">ROUND</span>
+    <strong id="round">1/5</strong>
+  </div>
+  <div class="stat">
+    <span class="label">SCORE</span>
+    <strong id="score">0</strong>
+  </div>
+  <div class="stat">
+    <span class="label">STREAK</span>
+    <strong id="streak">0</strong>
+  </div>
+  <div class="stat">
+    <span class="label">HINTS</span>
+    <strong id="hints">2</strong>
+  </div>
+</div>
+
+<div class="panel" id="game">
+  <div class="progress">
+    <div id="progressBar"></div>
+  </div>
+
+  <h2>Spell the word!</h2>
+  <div class="label">READ THE DEFINITION CAREFULLY</div>
+
+  <div class="definition" id="definition"></div>
+
+  <input
+    id="answer"
+    type="text"
+    placeholder="Type your spelling here..."
+    autocomplete="off"
+    autocapitalize="none"
+  >
+
+  <button id="submit" onclick="checkAnswer()">
+    SUBMIT ANSWER
+  </button>
+
+  <button class="secondary" id="hintButton" onclick="useHint()">
+    💡 USE HINT
+  </button>
+
+  <div class="hint" id="hintText"></div>
+  <div id="feedback" aria-live="polite"></div>
+
+  <button id="next" class="hidden" onclick="nextRound()">
+    NEXT ROUND →
+  </button>
+</div>
+
+<div class="panel hidden" id
